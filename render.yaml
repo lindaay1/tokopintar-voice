@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: tokopintar-voice
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: LLM_MODEL
+        value: gemini/gemini-2.0-flash
+      - key: TTS_PROVIDER
+        value: google
+      - key: TTS_VOICE
+        value: id-ID-Standard-A
+      - key: TTS_LANGUAGE
+        value: id-ID
+      - key: TRANSCRIPTION_PROVIDER
+        value: google
+      - key: SPEECH_MODEL
+        value: phone_call
+      # Set these in the Render dashboard (never commit secrets):
+      # GEMINI_API_KEY, PUBLIC_WS_HOST,
+      # TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_NUMBER
