@@ -27,8 +27,8 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 
-from prompts import SYSTEM_PROMPT, WELCOME_GREETING, build_catalog_text
-from catalog import lookup_order
+from .prompts import SYSTEM_PROMPT, WELCOME_GREETING
+from .catalog import build_catalog_text, lookup_order
 
 load_dotenv()
 

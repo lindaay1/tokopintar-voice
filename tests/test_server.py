@@ -1,16 +1,12 @@
 """Smoke tests for the TokoPintar Voice server (no secrets, no network)."""
 
 import json
-import sys
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "server"))
-
-from catalog import build_catalog_text, lookup_order  # noqa: E402
-from main import app  # noqa: E402
+from server.catalog import build_catalog_text, lookup_order
+from server.main import app
 
 client = TestClient(app)
 
@@ -55,7 +51,7 @@ def test_order_lookup_known_and_unknown():
 
 def test_websocket_prompt_flow():
     """Drive a full prompt round-trip over the WebSocket with a stubbed LLM."""
-    import main as server_module
+    import server.main as server_module
 
     async def fake_stream(websocket, call_sid, messages):
         await websocket.send_text(
